@@ -1,28 +1,11 @@
 <!doctype html>
-<html lang="en" w-tid="1">
-    <head w-tid="3">
-        
-
-<link rel="stylesheet" href="https://api.websim.com/fonts.css?v=718e65db281637c584c3283050bbdaa90dfd53a5">
-<style class="websim-injected websim-ios-mobile-fix">
-/* iOS zoom prevention and overscroll behavior - injected by WebSim */
-html, body {
-  touch-action: pan-x pan-y;
-  -webkit-text-size-adjust: 100%;
-  overscroll-behavior: none;
-  overscroll-behavior-y: none;
-}
-input, textarea, select {
-  font-size: max(1rem, 16px) !important;
-}
-</style>
-<script class="websim-injected">__WEBSIM_DATA__={"home":false,"hostOrigin":"https://websim.com","apiOrigin":"https://api.websim.com","isTopLevelFrame":false,"project_id":"zf5iiulc4p546et5mcoa","preview":true,"activityCaptureMode":"on","route":{"type":"project","id":"zf5iiulc4p546et5mcoa"},"baseUrl":"https://websim.com/p/zf5iiulc4p546et5mcoa"}</script>
-<script class="websim-injected" src="https://api.websim.com/dist/index.js?v=718e65db281637c584c3283050bbdaa90dfd53a5"></script>
-<meta charset="utf-8" w-tid="5"/>
-        <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" w-tid="7"/>
-        <title w-tid="9">Trench Check</title>
-        <meta name="claude:search" content="War chess game in English: every capture becomes an FPS duel in a sepia-toned trench. Chess against the computer, inspired by war shooters such as Centaura." w-tid="11"/>
-        <style w-tid="13">
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+        <title>Trench Check</title>
+        <meta name="claude:search" content="War chess game in English: every capture becomes an FPS duel in a sepia-toned trench. Chess against the computer, inspired by war shooters such as Centaura.">
+        <style>
             * {
                 box-sizing: border-box;
                 margin: 0;
@@ -232,26 +215,80 @@ input, textarea, select {
                 width: 68vmin;
                 height: 1px
             }
+
+            body,button,select,.h {
+                font-family: "Courier New",Courier,monospace!important;
+                font-weight: 700;
+                letter-spacing: .04em
+            }
+
+            #o {
+                background: repeating-linear-gradient(135deg,#0000 0 18px,#0000001f 18px 36px),radial-gradient(circle at 50% 30%,#3d4429ee,#0c0e08f7 75%)!important;
+                color: #d9d2ac!important
+            }
+
+            #o h1 {
+                color: #e6dcae;
+                text-shadow: 0 4px 0 #1c200f!important;
+                border-top: 4px solid #c8bd8a;
+                border-bottom: 4px solid #c8bd8a;
+                padding: 6px 18px
+            }
+
+            #o button {
+                background: #20250f!important;
+                color: #d9d2ac!important;
+                border: 2px solid #8a8a5c!important;
+                border-radius: 0;
+                text-transform: uppercase
+            }
+
+            #o button:hover,#o button.on {
+                background: #c8bd8a!important;
+                color: #14170a!important
+            }
+
+            #mn {
+                background: #20250fdd;
+                border: 2px solid #8a8a5c;
+                text-transform: uppercase
+            }
+
+            #top {
+                text-transform: uppercase;
+                color: #e6dcae
+            }
+
+            #inf {
+                right: 12px;
+                left: auto!important;
+                background: #14170acc;
+                border-left: 4px solid #c8bd8a;
+                padding: 8px 12px;
+                text-transform: uppercase;
+                font-size: 15px;
+                max-width: calc(100vw - 24px)
+            }
         </style>
     </head>
-    <body w-tid="15">
-        <div class="h" id="grain" w-tid="17"></div>
-        <div class="h" id="fl" w-tid="19"></div>
-        <div class="h" id="dm" w-tid="21"></div>
-        <div class="h" id="top" w-tid="23"></div>
-        <div class="h" id="inf" w-tid="25"></div>
-        <div class="h" id="x" w-tid="27">+</div>
-        <button id="mn" w-tid="29">☰ Menu</button>
-        <div class="h" id="fps" w-tid="31"></div>
-        <div class="h" id="sc" w-tid="33"></div>
-        <div class="h" id="lk" style="left:0;right:0;top:62%;text-align:center;display:none" w-tid="35">Click to lock the mouse</div>
-        <div id="o" w-tid="37">
-            <h1 id="ti" w-tid="39"></h1>
-            <p id="p" w-tid="41"></p>
-            <div id="pk" w-tid="43"></div>
+    <body>
+        <div class="h" id="grain"></div>
+        <div class="h" id="fl"></div>
+        <div class="h" id="dm"></div>
+        <div class="h" id="top"></div>
+        <div class="h" id="inf"></div>
+        <div class="h" id="x">+</div>
+        <button id="mn">☰ Menu</button>
+        <div class="h" id="fps"></div>
+        <div class="h" id="sc"></div>
+        <div class="h" id="lk" style="left:0;right:0;top:62%;text-align:center;display:none">Click to lock the mouse</div>
+        <div id="o">
+            <h1 id="ti"></h1>
+            <p id="p"></p>
+            <div id="pk"></div>
         </div>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" w-tid="45"></script>
-        <script id="sfsrc" w-tid="47">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+        <script id="sfsrc">
             /* Stockfish 10, stockfish.js 10.0.2, GPL-3.0, https://github.com/nmrugg/stockfish.js */
             function SFmake(postMessage) {
                 var onmessage, importScripts;
@@ -130464,7 +130501,7 @@ input, textarea, select {
                 })
             }
         </script>
-        <script w-tid="49">
+        <script>
             const S = {
                 "ui_hover": "AAAAHGZ0eXBNNEEgAAACAE00QSBpc29taXNvMgAAAAhmcmVlAAALiG1kYXTeBABMYXZjNTguMTM0LjEwMAACcLFdaTZoRRNCNXx19Zf+vDjtPc9vQAAD45dXXD/CScxeESBN95zn6nH9piqcc2k1QKKwREr6LiEI1AhNIQNXzBcPYbectQAuwUVusN3jetf8cFMoazDnRHxE85XB/vmhrgOdyfiiBAY4fEI7gfNGRrhciHb4vTSdNtqYMp5a8EifBMN1Xr+q7fFl9Y4PBZHzPIVHK+x3r1S8qto3Pr73V9o6XnXpGLtkbW3b+o2PR5nitY6vUMHTyeC1x7gvKNA3T/wxPW5LGH8BZet1uodYga995xh99Xs1LY3TxlGZ/z+/mhXr/JwP6MvO9w8L8u5eiXDtH9TLNjs3fBzH0fN4Wxm87xe1uMbRGzJ4tiScdrH5flPMGr9v2Ht/KG1dNbI7jyNtXTX2ju/ld82X8Bo34t3UxfdtdUT3bgZkB8H+PlQfZvZ5AKJkFHV4/r/NrMFIsf3QOpC53Ny95TZ5OPyaB1oX6b9P14+E4zkdP8PaWcOy2KRz1h9icq/a+GWTBsuDxg5W2sI3JBLkj37cfLsszZ0txUTJfd8cwX+FrPy6XsEYbeohkGuKPHMy5Vo4CFQFKoYIplQ1baVQwwwGfcRX5l3K4p+Qy1ELM3AuB5DDbsS+/Mhn08dPdypNeQ3IRlTAMAYXIJLhvkx5idxU6+gFuAmegiWgEals19cWmrAlj24wI04oHGfB2b+8JYeQjKnc5CBu1jdhU20K/yE0oUt7hyDeEqjbrGb1awKHDqwafHpHCR8P4AEanNr9hX5Rgsb7pMaN9w7IAAAAAAP5/iUAav/Yf3vENa9k4AoiMFTKt6BXMrmaVFTOQkhtYzCQyWITQ5FkXOwCIzEirx/FnUtYDJwoRN08hTkkgGIj0OQYNnQpNsf57Ud8T0MGUutu/dOinBoVMWECt3MSoyptvVTioLImmEJ7pLLjbuHhcomtZGobCoYHwWzfkaxNdJyIxuTkf791R/SJAOTKbjbqXAlVuHJ5+A1yS3RZVJUg6CCSKPiogqNbwei87ouXya3gysDECCTZMR/Bt6B6brTb9Qgocc3V3CJgg95b/JiOSIHzi30Z68JdgJgwERKbQIxYBEk8g51mgwE92lyCX8KTiiILreKkiBJpISTFzrFqBEu0iERxNB2/7DMi8gLJQhR/uX1PwhCOH2cm1pNgceIu4FbByN1v05+PX2I61xxyXxZR2Ycu6M4qb7i7NK69h8Xb8lVdTzaVnWyDMEuU64FfSnRAasl42+EaqvYyKdQCIqoVTgCsBfWxNpWuTnYi1UpXqhAufeVQNjqzRKcSd3Fvon1PVmhc149B+S6Lh8e3w7JH373hNrmmQf5Pwa9HZPeBAn0kg0/r/RHePWre2ZxfEvMbTFbdbg+5XP/C/JbZkpYsL15tTMVvc05ODlDgX3r1lB5CSSCzk0CCzAERhqGN+rmEiVH52hj+S805UCSUmgwd01ocmUBMUezDUWGoARhld1mwnBnnGPwkUXcXi+UJ60v+zfq26y9He7FtUfIYCeTXDdqmBPtVg8jNBByQ6dkiGGyjQBjoiRgrrbJlpJNx4va6C1VEg1uF74/pUJkVNdXSrdrnsD1A3fXV003vCXM+pQuaVkSPI7fdNYdHu76Yce+5xT3F8MEiz61PcTq7xdP223ydrdv3cKgzamcnF/U7XS0GkGEyqUMICUeNuRQOFV0BulWFaS4y5gtjWvABHvitVUstHs2hFq+PGf5+3u45617gAAF+T435msfo+paHqmwoHpHHJ6BYtPUW8Wjlw6KwpxZ2L69U8BxrlU9ZsqbZLbizpJtyqrPNl4zGxrzx287Vb+g7bXodaygWuJWvWKxUcacmTqL1bz5/jZHE4lZxXuT2+xIma7YcpMRw2dPw+mtUjiZDq23Zjxnynrr1irEyrWGyqj22RWZ1P3F21znE88/Z1lWS27grkeaoc5ynjvGYTOuVdarSHBVqeVGnVmyrj1yCkl0DYcTtO0+q2mSFQbFJ+M7N9Vo1J2GvXgfgfRZ5xXPv3HLuI8a3jEu3tDRK2ovo22Y8xLCkdy4rcvrMwcbVfmGG7y+1dJclK1HUluGmYx856po769srDe6YBzF9W9CcqVUwpuyDuWzQN6wfrubUcR3D+d/O9CfesvHoTzD+d0LI2xocfgHo1y2HoKTfv+7zItiSDBRztSksRqhymwvrzYSTLGUeM2HUsbLGjGgzIyUkVq1jXBplPKnaBSCp21arQXXWq0rnTEtayVDNjUMpGzpWp2HeZitZnViKKQCGkl8amns60fA3F0aBZOWM6pQW3Bo7GzCpO5vxj8j+JYFlm9DmOV4sLLym2T5VgyC9LeI8a6N0y4sR0j3T2TVKy3eYdsr36j67etzdlXtANnRZr+u8E/zanhrVxlkq5ehqKDHP138D6S8OngvKrW/WkT6Kpg4lPTady2h9F/a3i5dI9w+u/cfmdUvfAP44rFE24a+kG0ziozKnORSoVkmq81dgPAI4EEd5dObaNouFws+x3V+qwM83sa3bZe1cPKnScWytpM2yy9zQjbnejBmjso1S+iwIbrnWtJzUZtlVDZqWYJ0JOCkWQ4VqQfeMNfhGEhkLEOujukqZirdrl8EEMHI7Vx3Z+a2XGvViRzWyY4x5KmpxZK5HpxtwFqZu7VjcNN3b1z4YPTjO5kLWyNXL5qO7tEwvxZMJFNMDxLA6YFq8JPvo/MnXNu1dc2Eh0zVyUlJTR3Vdc0d1TU421dd3awGlfbUwA9Oh1mc2d3YDQhAMZ61YnVjNK37s8a7kZEWhi3StkLV3pg4X019spC2i3Pwxrjd5LKK1R9uVat6NW6y/laFoebmnk+1MlirU2FFdPPzX5aXI9aT/29kx0NJ7Ak7qbbOffupW6/HwnzmhJmm971+/7dvc4pXJXPIrjVvsQ4s3e7G5NOoKrm9CpJNdItkngnXjjonpA4AQByIydkFkgjAkqbUZmDiJoDQKmBsR08AA/jisMMTBLEL64AAAAAAAHIJxiM/CXra+6sK3R1RzmFVTkpdR4637UkMp8Ri0EyPagv4WDbec+oqa+FFUIoKG0PtuQoKOxHXNRJcImnzd3Cl2HRoKi1Ude0FsOvEuEFxcK10FDWfnWinsCgoKCqZoUdsCgpwWwKtBQVTw/BUWuvjSwVn50VBTTjQUFcFd3i118aWFBSUFiOjQUF+a6FZd3CgoBb/xB7k7C/8GAAAT7gDIPjMPj4zJ9xmAB8wGRsDPoA9/cH+DO+5Pj3f+Ewv/DYCdAd0HzOk/8fA+PgAebAMv8AA/jwD+LCwogHaEHHI42iGRljxDZ4BCTku6xNDH/9jb2cAA/iusKECRrYY9O4UuuMl8AP4rLIEmmxLYzyBGImLDgAD+KyRhNKH0CefqW4AA/iskQUB/weBDgAD+KxxBQH4WeLgA/isgIVDkG4AA/isgIVDtV8AA7iEsToe5ryw4AP4rFCFQ9LgA5CCsIUCFs8AA/isEIVC/AP4rCCFQLgDkIKAh2puAAP4rAsOAARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHAAAEd21vb3YAAABsbXZoZAAAAAAAAAAAAAAAAAAAA+gAAAfWAAEAAAEAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAOhdHJhawAAAFx0a2hkAAAAAwAAAAAAAAAAAAAAAQAAAAAAAAfWAAAAAAAAAAAAAAABAQAAAAABAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAJGVkdHMAAAAcZWxzdAAAAAAAAAABAAAH1QAABAAAAQAAAAADGW1kaWEAAAAgbWRoZAAAAAAAAAAAAAAAAAAAu4AAAXf6VcQAAAAAAC1oZGxyAAAAAAAAAABzb3VuAAAAAAAAAAAAAAAAU291bmRIYW5kbGVyAAAAAsRtaW5mAAAAEHNtaGQAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAohzdGJsAAAAanN0c2QAAAAAAAAAAQAAAFptcDRhAAAAAAAAAAEAAAAAAAAAAAACABAAAAAAu4AAAAAAADZlc2RzAAAAAAOAgIAlAAEABICAgBdAFQAAAAAD6AAAAC1lBYCAgAURiFblAAaAgIABAgAAACBzdHRzAAAAAAAAAAIAAABeAAAEAAAAAAEAAAP6AAAAHHN0c2MAAAAAAAAAAQAAAAEAAABfAAAAAQAAAZBzdHN6AAAAAAAAAAAAAABfAAACSAAAAsUAAAIvAAABiAAAAOYAAAAfAAAAEAAAABAAAAANAAAACwAAAAoAAAAJAAAACQAAAAoAAAAIAAAACQAAAAcAAAAHAAAACAAAAAYAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAUc3RjbwAAAAAAAAABAAAALAAAABpzZ3BkAQAAAHJvbGwAAAACAAAAAf//AAAAHHNiZ3AAAAAAcm9sbAAAAAEAAABfAAAAAQAAAGJ1ZHRhAAAAWm1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAALWlsc3QAAAAlqXRvbwAAAB1kYXRhAAAAAQAAAABMYXZmNTguNzYuMTAw",
                 "ui_click": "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",
@@ -130570,9 +130607,9 @@ input, textarea, select {
             rd.setPixelRatio(Math.min(devicePixelRatio, 1.5));
             document.body.prepend(rd.domElement);
             const sc = new T.Scene();
-            sc.background = new T.Color(0xbdb79b);
-            sc.fog = new T.Fog(0xbdb79b,15,140);
-            const cam = new T.PerspectiveCamera(65,1,.1,400);
+            sc.background = new T.Color(0x99998a);
+            sc.fog = new T.Fog(0x99998a,8,140);
+            const cam = new T.PerspectiveCamera(65,1,.1,900);
             onresize = () => {
                 rd.setSize(innerWidth, innerHeight);
                 cam.aspect = innerWidth / innerHeight;
@@ -130618,13 +130655,13 @@ input, textarea, select {
                 if (mats[c])
                     return mats[c];
                 const metal = c == 0x1c1b20 || c == 0x55555c || c == 0x17161a || c == 0xb89436
-                  , piece = c == 0xd8cfa8 || c == 0x2b2a30
+                  , piece = c == 0xb5a676 || c == 0x121114
                   , wood = c == 0x4a3822 || c == 0x2e2214 || c == 0x6a4422 || c == 0x362a1c
                   , map = metal || piece ? null : wood ? WOOD : MUD;
                 return mats[c] = new T.MeshStandardMaterial({
                     color: c,
-                    roughness: metal ? .35 : piece ? .28 : .95,
-                    metalness: metal ? .55 : piece ? .12 : 0,
+                    roughness: metal ? .35 : piece ? (c == 0x121114 ? .38 : .7) : .95,
+                    metalness: metal ? .55 : 0,
                     map,
                     bumpMap: map,
                     bumpScale: .08
@@ -130651,11 +130688,11 @@ input, textarea, select {
                 m.frustumCulled = false;
                 chunks.push([m, sp])
             }
-            const N = 32
-              , SQ = 5
+            const N = 64
+              , SQ = 4
               , H = N * SQ / 2
-              , TR = [-40, 0, 40]
-              , WZ = 20
+              , TR = [-54, -18, 18, 54]
+              , WZ = 15
               , gh = z => TR.some(c => Math.abs(z - c) < 1.8) ? -1.8 : 0;
             {
                 const cells = [[], []];
@@ -130671,9 +130708,9 @@ input, textarea, select {
                 cells.forEach( (all, k) => {
                     const by = {};
                     for (const c of all)
-                        (by[Math.floor((c[0] + H) / 20) + ',' + Math.floor((c[1] + H) / 20)] ??= []).push(c);
+                        (by[Math.floor((c[0] + H) / 32) + ',' + Math.floor((c[1] + H) / 32)] ??= []).push(c);
                     for (const l of Object.values(by)) {
-                        const m = new T.InstancedMesh(bg,mt(k ? 0x35301f : 0x8a7d5c),l.length);
+                        const m = new T.InstancedMesh(bg,mt(k ? 0x3a3325 : 0x5f543e),l.length);
                         chunk(m, l);
                         l.forEach( ([x,z,d], i) => {
                             o.position.set(x, -1.5, z);
@@ -130702,17 +130739,75 @@ input, textarea, select {
                 box(150, 1, 2 * H + 200, 0x3a3527, d * (H + 75), -.55, 0);
                 box(N * SQ, 1, 100, 0x3a3527, 0, -.55, d * (H + 50))
             }
-            for (const z of [-WZ, WZ])
-                for (let x = -70; x <= 70; x += 20) {
-                    const w = box(7, 1.3, 1.2, 0x7d7258, x, .65, z);
-                    solid.push(w);
-                    walls.push(w);
-                    for (let k = -3; k <= 3; k += 3)
-                        box(.25, 1.7, 1.5, 0x362a1c, x + k, .8, z)
+            {
+                const o = new T.Object3D()
+                  , inst = (geo, col, list) => {
+                    const m = new T.InstancedMesh(geo,mt(col),list.length);
+                    m.frustumCulled = false;
+                    list.forEach( ([x,y,z,rx,ry,rz,sx,sy,sz], i) => {
+                        o.position.set(x, y, z);
+                        o.rotation.set(rx, ry, rz);
+                        o.scale.set(sx, sy, sz);
+                        o.updateMatrix();
+                        m.setMatrixAt(i, o.matrix)
+                    }
+                    );
+                    m.castShadow = m.receiveShadow = true;
+                    sc.add(m);
+                    return m
+                }
+                ;
+                const bags = []
+                  , posts = []
+                  , wire = []
+                  , rims = []
+                  , holes = [];
+                for (const z of [-WZ, WZ])
+                    for (let x = -110; x <= 110; x += 22) {
+                        walls.push({
+                            position: new T.Vector3(x,.65,z)
+                        });
+                        for (let row = 0; row < 4; row++)
+                            for (let k = 0; k < 5 - (row % 2); k++)
+                                bags.push([x - 2.8 + k * 1.4 + (row % 2) * .7 + (R() - .5) * .1, .18 + row * .33, z + (R() - .5) * .15, 0, (R() - .5) * .2, 0, .72, .3, .55])
+                    }
+                inst(new T.SphereGeometry(1,8,6), 0x8d7f58, bags);
+                // barbed wire belts in no man's land, with gaps to push through
+                for (const z of [-6, 6])
+                    for (let x = -124; x <= 124; x += 3) {
+                        if (Math.abs(x % 36) < 6)
+                            continue;
+                        posts.push([x, .5, z, 0, 0, (R() - .5) * .5, .16, 1.3, .16]);
+                        for (let k = 0; k < 4; k++)
+                            wire.push([x + 1.5, .35 + R() * .6, z + (R() - .5) * .8, R(), (R() - .5) * .6, (R() - .5) * .6, 3.1, .035, .035])
+                    }
+                inst(bg, 0x2b2015, posts);
+                inst(bg, 0x17161a, wire);
+                for (let i = 0; i < 150; i++) {
+                    const x = R() * 2 * H - H
+                      , z = (R() - .5) * (i < 90 ? 70 : 2 * H)
+                      , r = .8 + R() * 2;
+                    if (TR.some(c => Math.abs(z - c) < r + 2))
+                        continue;
+                    holes.push([x, .03 + R() * .02, z, -1.57, 0, 0, r, r, 1]);
+                    for (let k = 0; k < 22; k++) {
+                        const a = k / 22 * 6.283 + R() * .2
+                          , d = r * (.95 + R() * .3)
+                          , q = .12 + R() * .22;
+                        rims.push([x + Math.cos(a) * d, .04, z + Math.sin(a) * d, R() * 3, R() * 3, R() * 3, q * 1.3, q * .7, q])
+                    }
+                }
+                inst(new T.CircleGeometry(1,14), 0x17130d, holes);
+                inst(new T.DodecahedronGeometry(1,0), 0x4a3f2c, rims)
+            }
+            for (const [z,c] of [[-66, 0x121114], [66, 0xb5a676]])
+                for (const x of [-70, 0, 70]) {
+                    box(.18, 7, .18, 0x2a2016, x, 3.5, z);
+                    box(3, 1.6, .08, c, x + 1.6, 6, z)
                 }
             for (const x of [-50, 0, 50]) {
                 const g = new T.Group();
-                g.position.set(x, 0, -H - 22);
+                g.position.set(x, 0, -78);
                 sc.add(g);
                 box(2.4, 1, 3, 0x2c2e24, 0, 1, 0, g);
                 const b = box(.7, .7, 5, 0x1c1d18, 0, 2.2, 2, g);
@@ -130720,7 +130815,7 @@ input, textarea, select {
             }
             for (let i = 0; i < 60; i++) {
                 const x = R() * 2 * H - H
-                  , z = (R() < .5 ? -10 : 10) + R() * 4 - 2;
+                  , z = (R() < .5 ? -30 : 30) + R() * 8 - 4;
                 const a = box(1.8, .08, .08, 0x171512, x, .7, z)
                   , b = box(.1, 1.1, .1, 0x2b2218, x, .5, z);
                 a.rotation.z = R() - .5;
@@ -130804,8 +130899,23 @@ input, textarea, select {
             };
             function hands(g, w, col) {
                 mesh(ball(.17), col, -.05, -.17, -.12, g);
-                if (w != 'm')
-                    mesh(ball(.17), col, -.08, -.1, w == 'k' ? 0 : .55, g)
+                const lh = new T.Group();
+                mesh(ball(.17), col, 0, 0, 0, lh);
+                lh.position.set(-.08, -.1, w == 'k' ? 0 : .55);
+                lh.visible = w != 'm';
+                g.add(lh);
+                const b = new T.Box3();
+                for (const p of g.userData.mag.children) {
+                    p.geometry.computeBoundingBox();
+                    b.union(p.geometry.boundingBox)
+                }
+                Object.assign(g.userData, {
+                    lh,
+                    w,
+                    home: lh.position.clone(),
+                    grab: b.getCenter(new T.Vector3()).add(new T.Vector3(-.09,-.07,0)),
+                    out: false
+                })
             }
             function equip(u, w) {
                 u.body.remove(u.gun);
@@ -130815,6 +130925,42 @@ input, textarea, select {
                 u.gun.position.set(.68, 1.25, .25);
                 u.body.add(u.gun);
                 hands(u.gun, w, u.col)
+            }
+            const gunCache = {};
+            function weld(group, key) {
+                const parts = group.children.filter(c => c.isMesh);
+                if (!gunCache[key]) {
+                    const by = new Map();
+                    for (const p of parts) {
+                        p.updateMatrix();
+                        const geo = p.geometry.index ? p.geometry.toNonIndexed() : p.geometry.clone();
+                        geo.applyMatrix4(p.matrix);
+                        if (!by.has(p.material))
+                            by.set(p.material, []);
+                        by.get(p.material).push(geo)
+                    }
+                    gunCache[key] = [...by].map( ([mat,list]) => {
+                        const all = new T.BufferGeometry();
+                        for (const [n,size] of [['position', 3], ['normal', 3], ['uv', 2]]) {
+                            const a = new Float32Array(list.reduce( (v, g) => v + g.attributes[n].array.length, 0));
+                            let o = 0;
+                            for (const g of list) {
+                                a.set(g.attributes[n].array, o);
+                                o += g.attributes[n].array.length
+                            }
+                            all.setAttribute(n, new T.BufferAttribute(a,size))
+                        }
+                        return [all, mat]
+                    }
+                    )
+                }
+                for (const p of parts)
+                    group.remove(p);
+                for (const [geo,mat] of gunCache[key]) {
+                    const m = new T.Mesh(geo,mat);
+                    m.castShadow = m.receiveShadow = true;
+                    group.add(m)
+                }
             }
             function makeGun(t) {
                 const g = new T.Group()
@@ -130836,12 +130982,12 @@ input, textarea, select {
                 if (t == 'm') {
                     const tb = C(.17, 1.5, o, 0, .2, .5);
                     tb.rotation.x = .75;
-                    for (const z of [.2, .55, .95]) {
-                        const r = C(.2, .07, m, 0, .2 + (.5 - z) * .9 + .0, z);
+                    for (const k of [-.4, 0, .5]) {
+                        const r = C(.2, .07, m, 0, .2 + .73 * k, .5 + .68 * k);
                         r.rotation.x = .75
                     }
                     for (const x of [-.3, .3]) {
-                        const l = B(.06, .9, .06, s, x, 0, 1);
+                        const l = B(.06, 1.2, .06, s, x, .13, 1);
                         l.rotation.z = x
                     }
                     B(.7, .08, .5, m, 0, -.45, 0);
@@ -130914,6 +131060,160 @@ input, textarea, select {
                         }
                     }
                 }
+                {
+                    const br = 0xb89436
+                      , lea = 0x3a2a18
+                      , dk = 0x17161a;
+                    const ring = (r, tube, col, x, y, z, p=g, ry=0) => {
+                        const e = mesh(new T.TorusGeometry(r,tube,6,16), col, x, y, z, p);
+                        e.rotation.y = ry;
+                        return e
+                    }
+                    ;
+                    const guard = (y, z) => {
+                        ring(.075, .012, m, 0, y, z, g, 1.5708);
+                        B(.02, .09, .025, s, 0, y + .02, z).rotation.x = .3
+                    }
+                    ;
+                    if (t == 'm') {
+                        for (const k of [-.62, .75])
+                            ring(.18, .025, s, 0, .2 + .73 * k, .5 + .68 * k).rotation.x = -.82;
+                        C(.125, .02, 0x000000, 0, .2 + .73 * .752, .5 + .68 * .752).rotation.x = .75;
+                        B(.66, .04, .04, s, 0, -.12, 1);
+                        ring(.1, .018, s, .36, -.1, 1, g, 1.5708);
+                        for (const a of [0, 1.05, 2.1])
+                            B(.2, .02, .02, s, .36, -.1, 1).rotation.x = a;
+                        B(.09, .16, .12, m, .24, .42, .62);
+                        C(.035, .2, dk, .3, .52, .62);
+                        C(.045, .02, 0x4477aa, .3, .52, .73);
+                        for (const x of [-.22, 0, .22])
+                            B(.05, .05, .54, s, x, -.4, 0);
+                        for (const x of [-.3, .3])
+                            for (const z of [-.18, .18])
+                                C(.03, .14, dk, x, -.45, z);
+                        for (const a of [0, 1.57])
+                            B(.02, .14, .22, m, 0, .95, -.25, mag).rotation.z = a;
+                        C(.108, .03, br, 0, .99, -.11, mag).rotation.x = .75
+                    } else if (t == 'k') {
+                        for (let i = 0; i < 5; i++)
+                            for (const x of [-.072, .072])
+                                B(.008, .11, .018, dk, x, .06, -.1 + i * .04, bolt);
+                        B(.03, .05, .04, dk, -.04, .165, -.12, bolt);
+                        B(.03, .05, .04, dk, .04, .165, -.12, bolt);
+                        B(.006, .06, .18, dk, .072, .08, .2, bolt);
+                        guard(-.16, .1);
+                        B(.04, .09, .05, s, 0, .09, -.19).rotation.x = -.5;
+                        for (const x of [-.064, .064]) {
+                            for (const y of [-.17, -.32])
+                                C(.018, .012, br, x, y, -.08).rotation.set(0, 0, 1.57);
+                            B(.008, .05, .08, dk, x, -.1, .08)
+                        }
+                        ring(.035, .008, s, 0, -.45, -.11, mag, 1.5708);
+                        B(.13, .025, .15, dk, 0, -.46, -.08, mag);
+                        ring(.042, .012, s, 0, .06, .62)
+                    } else {
+                        const L = {
+                            p: 1.3,
+                            n: 1,
+                            b: 1.8,
+                            r: 1.3,
+                            q: .9
+                        }[t]
+                          , end = .35 + L;
+                        guard(-.19, .02);
+                        B(.19, .36, .05, m, 0, -.14, -.98);
+                        B(.008, .09, .24, dk, .088, .02, .08);
+                        for (const z of [-.22, 0, .24])
+                            C(.022, .012, s, -.09, -.02, z).rotation.set(0, 0, 1.57);
+                        ring(.035, .009, s, 0, -.33, -.72, g, 1.5708);
+                        ring(.035, .009, s, 0, -.08, end - .35, g, 1.5708);
+                        ring(.062, .016, s, 0, .05, end + .07);
+                        C(.026, .02, 0x000000, 0, .05, end + .08);
+                        if (t == 'p') {
+                            B(.12, .09, .55, w, 0, -.05, 1.35);
+                            for (const z of [.55, 1.05, 1.58]) {
+                                B(.145, .13, .05, s, 0, -.04, z);
+                                C(.017, .06, br, .075, -.04, z).rotation.set(0, 0, 1.57)
+                            }
+                            C(.014, .75, s, 0, -.125, 1.35);
+                            B(.08, .03, .2, s, 0, .125, .3).rotation.x = -.06;
+                            for (const x of [-.045, .045])
+                                B(.012, .08, .07, m, x, .14, end - .06);
+                            B(.025, .09, .62, 0x9a9aa4, 0, -.08, end + .3);
+                            B(.13, .04, .05, br, 0, -.04, end);
+                            B(.05, .06, .22, w, 0, -.08, end - .1)
+                        }
+                        if (t == 'n') {
+                            for (let i = 0; i < 6; i++)
+                                ring(.09, .012, dk, 0, -.07, .69 + i * .065, bolt);
+                            B(.11, .025, .66, m, 0, .125, .8);
+                            for (let i = 0; i < 8; i++)
+                                B(.06, .008, .04, dk, 0, .14, .54 + i * .075);
+                            mesh(ball(.022), br, 0, .16, end - .02, g);
+                            B(.03, .18, .46, lea, -.105, 0, 0);
+                            for (let i = 0; i < 5; i++) {
+                                C(.034, .17, 0x9c2a1c, -.14, 0, -.17 + i * .085).rotation.set(0, 0, 0);
+                                C(.036, .04, br, -.14, 0, -.25 + i * .085)
+                            }
+                            for (const z of [1.05, end - .05])
+                                B(.11, .19, .035, s, 0, -.01, z)
+                        }
+                        if (t == 'b') {
+                            for (const z of [-.08, .32]) {
+                                B(.05, .09, .06, s, 0, .16, z);
+                                ring(.095, .018, s, 0, .27, z)
+                            }
+                            C(.04, .07, m, 0, .39, .1).rotation.x = 0;
+                            mesh(ball(.035), s, 0, .4, .1, g);
+                            C(.035, .08, m, .11, .27, .1).rotation.set(0, 0, 1.57);
+                            C(.105, .03, br, 0, .27, .5);
+                            C(.085, .03, 0x4477aa, 0, .27, -.275);
+                            B(.14, .1, .34, w, 0, .04, -.62);
+                            B(.17, .11, .6, w, 0, -.09, .7);
+                            for (const x of [-.07, .07]) {
+                                B(.03, .035, .62, s, x, -.17, 1.3);
+                                B(.05, .05, .06, dk, x, -.17, 1.62)
+                            }
+                            B(.12, .11, .19, m, 0, .05, end + .02);
+                            for (const z of [-.05, .01, .07])
+                                B(.125, .05, .02, dk, 0, .05, end + z)
+                        }
+                        if (t == 'r') {
+                            for (let i = 0; i < 14; i++)
+                                C(.078, .018, s, 0, .05, .52 + i * .055);
+                            B(.2, .05, .46, s, 0, .13, -.04);
+                            B(.24, .03, .2, m, -.04, .05, .14);
+                            ring(.11, .016, m, .14, .13, .42, g, 1.5708);
+                            B(.025, .025, .24, w, .14, .24, .42);
+                            for (let i = 0; i < 10; i++) {
+                                const x = -.2 + Math.sin(i * .5) * .03
+                                  , y = .02 - i * .034;
+                                C(.022, .1, br, x, y, .15, mag);
+                                C(.012, .05, 0xc07040, x, y, .22, mag);
+                                B(.05, .012, .03, m, x, y, .13, mag)
+                            }
+                            for (let i = 0; i < 4; i++)
+                                B(.43, .025, .05, dk, -.2, -.42 + i * .09, .32, mag);
+                            for (const x of [-.245, .245])
+                                B(.12, .03, .12, dk, x, -.52, 1.35);
+                            B(.3, .04, .05, m, 0, -.04, 1.35)
+                        }
+                        if (t == 'q') {
+                            B(.14, .16, .18, m, 0, -.55, .265, mag).rotation.x = -.45;
+                            for (let i = 0; i < 4; i++)
+                                B(.11, .018, .17, s, 0, -.2 - i * .09, .175 + i * .022, mag).rotation.x = -.25;
+                            C(.028, .5, s, 0, .125, .62);
+                            B(.14, .12, .4, w, 0, -.03, .6);
+                            for (let i = 0; i < 5; i++)
+                                B(.15, .025, .03, dk, 0, -.05, .45 + i * .07);
+                            B(.02, .04, .14, s, .1, -.05, -.08).rotation.x = .4;
+                            C(.025, .08, s, .12, .07, .12, bolt).rotation.set(0, 0, 1.57);
+                            B(.08, .2, .09, w, 0, -.19, .68)
+                        }
+                    }
+                }
+                for (const [part,name] of [[g, ''], [mag, 'mag'], [bolt, 'bolt']])
+                    weld(part, t + name);
                 const fl = mesh(ball(.16), 0, 0, .05, tip, g);
                 fl.material = new T.MeshBasicMaterial({
                     color: 0xffd060
@@ -130930,18 +131230,134 @@ input, textarea, select {
                 };
                 return g
             }
+            // old magazines thrown on the ground
+            let drops = [];
+            function dropMag(g) {
+                for (let o = g; o && o !== sc; o = o.parent)
+                    if (!o.visible)
+                        return;
+                g.updateMatrixWorld(true);
+                const d = g.userData
+                  , c = d.grab.clone().add(d.mag.position).applyMatrix4(g.matrixWorld);
+                if (c.distanceTo(cam.position) > 35)
+                    return;
+                const holder = new T.Group()
+                  , copy = d.mag.clone()
+                  , q = new T.Quaternion()
+                  , k = new T.Vector3();
+                copy.visible = true;
+                d.mag.matrixWorld.decompose(copy.position, q, k);
+                copy.quaternion.copy(q);
+                copy.scale.copy(k);
+                copy.position.sub(c);
+                holder.position.copy(c);
+                holder.add(copy);
+                sc.add(holder);
+                const side = new T.Vector3(g.parent === cam ? 1 : -1,0,0).applyQuaternion(q);
+                drops.push({
+                    o: holder,
+                    v: side.multiplyScalar(2.2 + R()).setY(.5 + R()),
+                    spin: new T.Vector3(R() * 8 - 4,R() * 4 - 2,R() * 8 - 4),
+                    life: 8
+                });
+                if (drops.length > 30)
+                    sc.remove(drops.shift().o)
+            }
+            function moveDrops(dt) {
+                drops = drops.filter(m => {
+                    if ((m.life -= dt) <= 0) {
+                        sc.remove(m.o);
+                        return false
+                    }
+                    const floor = gh(m.o.position.z) + .08;
+                    if (m.o.position.y > floor || m.v.y > 0) {
+                        m.v.y -= 16 * dt;
+                        m.o.position.addScaledVector(m.v, dt);
+                        m.o.rotation.x += m.spin.x * dt;
+                        m.o.rotation.y += m.spin.y * dt;
+                        m.o.rotation.z += m.spin.z * dt
+                    }
+                    if (m.o.position.y < floor) {
+                        m.o.position.y = floor;
+                        m.v.set(0, 0, 0)
+                    }
+                    return true
+                }
+                )
+            }
+            const HV = new T.Vector3()
+              , POUCH = new T.Vector3()
+              , GRAB = new T.Vector3()
+              , ease = x => {
+                x = Math.max(0, Math.min(1, x));
+                return x * x * (3 - 2 * x)
+            }
+            ;
             function anim(g, dt, bx, by, bz) {
                 const d = g.userData;
                 d.k = Math.max(0, d.k - dt * 7);
-                let q = 0;
+                let q = 0
+                  , ph = 0
+                  , reload = false;
                 if (d.rl > 0) {
                     d.rl -= dt;
-                    q = Math.sin(Math.PI * Math.max(0, 1 - d.rl / d.T))
+                    ph = Math.max(0, Math.min(1, 1 - d.rl / d.T));
+                    reload = d.T >= 1 && d.rl > 0;
+                    q = reload ? Math.min(1, ph / .15, (1 - ph) / .12) : Math.sin(Math.PI * ph)
                 }
-                g.position.set(bx, by - q * .15, bz - d.k * .2);
-                g.rotation.set(-d.k * .13 + q * .45, 0, q * .7);
-                d.mag.position.y = -q * .55;
-                d.bolt.position.z = -Math.max(d.k, q > .6 ? (q - .6) * 2.5 : 0) * .22;
+                const fp = g.parent === cam
+                  , sx = fp ? 1 : -1;
+                g.position.set(bx - (reload && fp ? q * .2 : 0), by + (reload ? q * (fp ? .13 : .08) : -q * .15), bz - d.k * .2 - (reload && fp ? q * .25 : 0));
+                g.rotation.set(-d.k * .13 + q * (reload ? (fp ? .12 : -.12) : .45), reload && fp ? q * 1.1 : 0, q * (reload ? (fp ? -.3 : .45) : .7));
+                d.pose = reload ? q : 0;
+                if (d.lh) {
+                    const lh = d.lh
+                      , m = d.mag
+                      , mortar = d.w == 'm';
+                    if (!reload) {
+                        lh.position.copy(d.home);
+                        lh.visible = !mortar;
+                        m.position.set(0, 0, 0);
+                        m.visible = true;
+                        d.out = false
+                    } else {
+                        lh.visible = true;
+                        m.visible = true;
+                        m.position.set(0, 0, 0);
+                        POUCH.set(sx * .75, -1.15, -.1);
+                        GRAB.copy(d.grab);
+                        GRAB.x += sx > 0 ? .2 : 0;
+                        if (mortar && ph < .5) {
+                            lh.position.lerpVectors(d.home, POUCH, ease(ph / .5));
+                            m.visible = false
+                        } else if (ph < .2)
+                            lh.position.lerpVectors(d.home, GRAB, ease(ph / .2));
+                            // reach for the magazine
+                        else if (ph < .42) {
+                            m.position.set(sx * .55 * ease((ph - .34) / .08), -.42 * ease((ph - .2) / .14), 0);
+                            lh.position.copy(GRAB).add(m.position)
+                        } // pull it out and fling it
+                        else if (ph < .66) {
+                            if (!d.out) {
+                                d.out = true;
+                                m.position.set(sx * .55, -.42, 0);
+                                if (!mortar)
+                                    dropMag(g)
+                            }
+                            HV.copy(GRAB).add(m.position.set(sx * .55, -.42, 0));
+                            lh.position.lerpVectors(HV, POUCH, ease((ph - .42) / .18));
+                            m.visible = ph > .58;
+                            m.position.copy(lh.position).sub(GRAB)
+                        } // fetch a new one
+                        else if (ph < .86) {
+                            lh.position.lerpVectors(POUCH, GRAB, ease((ph - .66) / .2));
+                            m.position.copy(lh.position).sub(GRAB)
+                        } // insert it
+                        else
+                            lh.position.lerpVectors(GRAB, d.home, ease((ph - .86) / .14))
+                    }
+                }
+                d.bolt.position.z = -Math.max(d.k, reload && ph > .86 ? Math.sin(Math.PI * (ph - .86) / .14) : 0) * .22;
                 d.fl.visible = d.k > .6 && d.rl <= 0
             }
             function fx(u) {
@@ -130954,7 +131370,7 @@ input, textarea, select {
             function soldier(t, c) {
                 const g = new T.Group()
                   , body = new T.Group()
-                  , col = c == 'w' ? 0xd8cfa8 : 0x2b2a30;
+                  , col = c == 'w' ? 0xb5a676 : 0x121114;
                 g.add(body);
                 mesh(BODY[t], col, 0, 0, 0, body);
                 if (t == 'p')
@@ -131010,8 +131426,8 @@ input, textarea, select {
                 fog: false,
                 map: canvas(1024, (g, n) => {
                     const gr = g.createLinearGradient(0, 0, 0, n * .55);
-                    gr.addColorStop(0, '#4d4e4a');
-                    gr.addColorStop(1, '#bdb79b');
+                    gr.addColorStop(0, '#2f3335');
+                    gr.addColorStop(1, '#99998a');
                     g.fillStyle = gr;
                     g.fillRect(0, 0, n, n);
                     for (let i = 0; i < 500; i++) {
@@ -131028,6 +131444,8 @@ input, textarea, select {
                 }
                 )
             }));
+            sky.material.depthWrite = false;
+            sky.renderOrder = -1;
             sc.add(sky);
             const puffT = canvas(64, (g, n) => {
                 const c = g.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -131124,7 +131542,7 @@ input, textarea, select {
                 }
             }
             const grassCount = n => grass.forEach(m => m.count = Math.floor(m.userData.n * n / 2600));
-            const smokes = [[-60, -55], [50, -70], [70, 30]];
+            const smokes = [[-60, -55], [50, -70], [70, 30], [-25, 2], [40, -4], [-90, 40]];
             let st = 0;
             const flashL = new T.PointLight(0xffb050,0,18);
             sc.add(flashL);
@@ -131134,6 +131552,10 @@ input, textarea, select {
             let paused = false
               , art = 6;
             function reset(pt) {
+                drops.forEach(m => sc.remove(m.o));
+                drops = [];
+                bullets.forEach(q => sc.remove(q.m));
+                bullets = [];
                 proj.forEach(p => sc.remove(p.m, p.ring));
                 proj = [];
                 U.forEach(u => sc.remove(u.g));
@@ -131144,8 +131566,8 @@ input, textarea, select {
                 // front: 22 pawns; back: rooks, knights, bishops, queen, king
                 const army = [];
                 for (let i = 0; i < 22; i++)
-                    army.push(['p', 5 + i, 4]);
-                [...'rnbrnnbrbbqkbnrnbrnbnr'].forEach( (t, i) => army.push([t, 5 + i, 2]));
+                    army.push(['p', 10 + 2 * i, 24]);
+                [...'rnbrnnbrbbqkbnrnbrnbnr'].forEach( (t, i) => army.push([t, 10 + 2 * i, 22]));
                 for (const c of ['b', 'w'])
                     for (const [t,x,d] of army) {
                         const y = c == 'b' ? d : N - 1 - d
@@ -131178,6 +131600,9 @@ input, textarea, select {
                 champT = 2;
                 goals = {};
                 on = true;
+                clock = 0;
+                feed = [];
+                whistle();
                 possess(pt)
             }
             function retype(u, t) {
@@ -131265,6 +131690,8 @@ input, textarea, select {
                 if (!u || u.dead)
                     return;
                 u.kills++;
+                if (v)
+                    report(u, v);
                 capture(u, v);
                 if (u.t == 'p' && u.kills > 5) {
                     if (u == me) {
@@ -131383,7 +131810,7 @@ input, textarea, select {
             function home() {
                 const live = on && me;
                 paused = !!live;
-                screen('TRENCH CHECK', live ? 'Game paused' : 'War chess in the trenches');
+                screen('TRENCH CHECK', live ? 'Game paused' : 'THE FRONT // War chess in the trenches');
                 if (live) {
                     btn('▶ RESUME', () => {
                         hide();
@@ -131407,7 +131834,7 @@ input, textarea, select {
                 screen('GUIDE', '');
                 const d = document.createElement('div');
                 d.className = 'txt';
-                for (const t of ['Move: WASD · Sprint: Shift · Jump: Space', 'Shoot: left click · Aim: hold right click', 'Reload: R · Grenade: G · Switch weapon: Q, 1, 2 or wheel', 'Camera: V · Pause menu: Esc or P', 'The Bishop’s second weapon is a mortar. Orange circles mark incoming artillery.', 'Use trenches and walls for cover. A Pawn with more than 5 kills is promoted.', 'Wipe out the other army to win.', '32x32 board. Both armies are identical: 44 pieces each.', 'Only what the camera sees is drawn. The top view uses simple graphics.', 'When a general\u2019s piece shoots an enemy dead, that counts as the capture: it moves onto the square.', 'The enemy has a champion too: an AI hero that hunts like you do.', 'Both armies are commanded by invisible Stockfish 10 generals (GPL-3.0, github.com/nmrugg/stockfish.js).']) {
+                for (const t of ['Move: WASD · Sprint: Shift · Jump: Space', 'Shoot: left click · Aim: hold right click', 'Reload: R · Grenade: G · Switch weapon: Q, 1, 2 or wheel', 'Camera: V · Pause menu: Esc or P', 'The Bishop’s second weapon is a mortar. Orange circles mark incoming artillery.', 'Use trenches and walls for cover. A Pawn with more than 5 kills is promoted.', 'Wipe out the other army to win. Out of fire for 5 s, heroes heal.', '64x64 front. Both armies are identical: 44 soldiers each.', 'Only what the camera sees is drawn. The top view uses simple graphics.', 'When a general\u2019s piece shoots an enemy dead, that counts as the capture: it moves onto the square.', 'Bullets are physical: they fly, and only hurt what they touch. Walls stop them.', 'The enemy has a champion too: an AI hero that hunts like you do.', 'Both armies are commanded by invisible Stockfish 10 generals (GPL-3.0, github.com/nmrugg/stockfish.js).']) {
                     const e = document.createElement('div');
                     e.textContent = t;
                     d.append(e)
@@ -131839,40 +132266,105 @@ input, textarea, select {
                 color: 0xfff6b0,
                 fog: false
             });
-            function tracer(a, b) {
-                const d = b.clone().sub(a)
-                  , len = d.length();
-                if (len < .5)
-                    return;
-                const m = new T.Mesh(tracerG,coreM)
+            // ponto onde a bala encosta: distance along the step to the first enemy piece touched
+            const BV = new T.Vector3()
+              , BP = new T.Vector3();
+            function touch(q, step) {
+                let best = step + 1
+                  , hit = null;
+                for (const u of U) {
+                    if (u.dead || u.c == q.team)
+                        continue;
+                    BV.copy(u.g.position);
+                    BV.y += 1.5;
+                    BV.sub(q.p);
+                    const along = BV.dot(q.d)
+                      , off = BV.lengthSq() - along * along
+                      , R2 = .95 * .95;
+                    if (off > R2)
+                        continue;
+                    const half = Math.sqrt(R2 - off)
+                      , t = Math.max(0, along - half);
+                    if (along + half >= 0 && t <= step && t < best) {
+                        best = t;
+                        hit = u
+                    }
+                }
+                for (let t = 0; t <= Math.min(step, best); t += .4) {
+                    BP.copy(q.p).addScaledVector(q.d, t);
+                    if (BP.y < gh(BP.z) || BP.y < 1.3 && walls.some(w => Math.abs(BP.x - w.position.x) < 3.5 && Math.abs(BP.z - w.position.z) < .6))
+                        return [t, null]
+                }
+                return hit ? [best, hit] : null
+            }
+            function tracer(from, dir, owner, dmg, offset) {
+                const d = dir.clone().normalize()
+                  , m = new T.Mesh(tracerG,coreM)
                   , glow = new T.Mesh(tracerG,glowM);
                 glow.scale.set(3, 3, 1.05);
                 m.add(glow);
-                m.position.copy(a);
-                m.lookAt(b);
                 m.visible = false;
                 sc.add(m);
                 bullets.push({
                     m,
-                    a: a.clone(),
-                    d: d.divideScalar(len),
-                    len,
-                    s: 0
+                    p: from.clone(),
+                    d,
+                    s: 0,
+                    owner,
+                    team: owner.c,
+                    dmg,
+                    off: offset || new T.Vector3()
                 })
+            }
+            // AI aim: with chance p at the body, otherwise just beside it
+            function volley(u, v, p, dmg) {
+                const a = chest(u)
+                  , b = chest(v);
+                if (R() >= p) {
+                    const side = new T.Vector3(b.z - a.z,0,a.x - b.x).normalize().multiplyScalar((R() < .5 ? -1 : 1) * (1.4 + R()));
+                    b.add(side)
+                }
+                tracer(a, b.sub(a), u, dmg)
+            }
+            function damage(v, q) {
+                v.hp -= q.dmg;
+                if (v === me)
+                    hurt = .5;
+                const mine = q.owner === me;
+                v.hitT = clock;
+                if (mine) {
+                    msg = NM[v.t] + ' hit';
+                    mark(v.hp <= 0)
+                }
+                if (v.hp <= 0) {
+                    if (mine)
+                        msg = NM[v.t] + ' killed';
+                    kill(v);
+                    credit(q.owner, v)
+                }
             }
             function fly(dt) {
                 const w = view == 2 ? .3 : .07;
                 bullets = bullets.filter(q => {
-                    q.s += dt * 130;
-                    const tail = Math.max(0, q.s - 5)
-                      , head = Math.min(q.len, q.s);
-                    if (tail >= q.len) {
+                    const step = dt * 130
+                      , h = on && touch(q, step);
+                    const t = h ? h[0] : step;
+                    q.p.addScaledVector(q.d, t);
+                    q.s += t;
+                    if (h) {
+                        if (h[1])
+                            damage(h[1], q);
+                        puff(q.p, 0x8a7d60, .7, .5, 1, 2)
+                    }
+                    if (h || q.s > 150) {
                         sc.remove(q.m);
                         return false
                     }
-                    q.m.visible = true;
-                    q.m.position.copy(q.a).addScaledVector(q.d, (head + tail) / 2);
-                    q.m.scale.set(w, w, Math.max(.1, head - tail));
+                    const len = Math.min(5, q.s);
+                    q.m.visible = len > .3;
+                    q.m.position.copy(q.p).addScaledVector(q.d, -len / 2).addScaledVector(q.off, Math.max(0, 1 - q.s / 12));
+                    q.m.lookAt(BP.copy(q.m.position).add(q.d));
+                    q.m.scale.set(w, w, Math.max(.1, len));
                     return true
                 }
                 )
@@ -131955,7 +132447,11 @@ input, textarea, select {
                         continue;
                     const d = u.g.position.distanceTo(p);
                     if (d < r) {
-                        u.hp -= 130 * (1 - d / r) + 20;
+                        u.hp -= (130 * (1 - d / r) + 20);
+                        u.hitT = clock;
+                        if (by === me && me) {
+                            mark(u.hp <= 0)
+                        }
                         if (u == me)
                             hurt = .6;
                         if (u.hp <= 0) {
@@ -132045,38 +132541,17 @@ input, textarea, select {
                         q: 26,
                         k: 35
                     }[t];
+                    cam.updateMatrixWorld();
                     for (let i = 0; i < (t == 'n' ? 8 : 1); i++) {
                         const rc = new T.Raycaster();
                         rc.setFromCamera({
                             x: (R() - .5) * sp * (K.ads ? .35 : 1),
                             y: (R() - .5) * sp * (K.ads ? .35 : 1)
                         }, cam);
-                        let d = 150
-                          , hit = null;
-                        const w = rc.intersectObjects(solid)[0];
-                        if (w)
-                            d = w.distance;
-                        for (const u of U) {
-                            if (u.dead || u == me)
-                                continue;
-                            const p = rc.ray.intersectSphere(new T.Sphere(chest(u),.95), new T.Vector3());
-                            if (p && p.distanceTo(cam.position) < d) {
-                                d = p.distanceTo(cam.position);
-                                hit = u
-                            }
-                        }
-                        if (d < 150)
-                            puff(rc.ray.at(d, new T.Vector3()), 0x8a7d60, .7, .5, 1, 2);
-                        tracer(vm.userData.fl.getWorldPosition(new T.Vector3()).lerp(chest(me), ev ? 0 : 1), rc.ray.at(d, new T.Vector3()));
-                        if (hit && hit.c != TM) {
-                            hit.hp -= dmg;
-                            msg = NM[hit.t] + ' hit';
-                            if (hit.hp <= 0) {
-                                msg = NM[hit.t] + ' killed';
-                                kill(hit);
-                                credit(me, hit)
-                            }
-                        }
+                        const {origin, direction} = rc.ray
+                          , from = rc.ray.at(Math.max(0, chest(me).sub(origin).dot(direction)), new T.Vector3());
+                        const muzzle = vm.userData.fl.getWorldPosition(new T.Vector3()).lerp(chest(me), ev ? 0 : 1);
+                        tracer(from, direction, me, dmg, muzzle.sub(from))
                     }
                 }
                 if (!AM[t])
@@ -132129,17 +132604,106 @@ input, textarea, select {
                     u.cool = 1.2 + R() * .8;
                     fx(u);
                     snd(SN[u.t], vol(p));
-                    tracer(chest(u), chest(v));
-                    if (R() < cfg.rival) {
-                        v.hp -= 55;
-                        if (v === me)
-                            hurt = .5;
-                        if (v.hp <= 0) {
-                            kill(v);
-                            credit(u, v)
-                        }
-                    }
+                    volley(u, v, cfg.rival, 55)
                 }
+            }
+            let clock = 0
+              , feed = [];
+            const el = (css, tag='div') => {
+                const e = document.createElement(tag);
+                e.style.cssText = 'position:fixed;pointer-events:none;text-shadow:0 0 4px #000;display:none;' + css;
+                document.body.insertBefore(e, $('o'));
+                return e
+            }
+            ;
+            const hitm = el('left:50%;top:50%;transform:translate(-50%,-50%);font-size:40px')
+              , feedEl = el('left:12px;top:40px;font-size:16px;line-height:1.5;white-space:pre')
+              , compass = el('left:50%;transform:translateX(-50%);top:36px;width:min(360px,60vw);text-align:center;font-size:15px;white-space:pre;overflow:hidden;border-bottom:2px solid #c8bd8a88')
+              , hpBox = el('left:12px;bottom:40px;width:220px;height:12px;border:1px solid #eee6c8aa;background:#0c050599')
+              , hpBar = document.createElement('div');
+            hpBar.style.height = '100%';
+            hpBox.append(hpBar);
+            $('fps').style.cssText += ';right:auto;left:12px;top:8px';
+            function mark(dead) {
+                hitm.t = dead ? .45 : .14;
+                hitm.textContent = '✕';
+                hitm.style.color = dead ? '#ff3522' : '#fff';
+                if (cfg.ui)
+                    snd('ui_' + (dead ? 'go' : 'click'), cfg.ui)
+            }
+            function report(u, v) {
+                if (u !== me && v !== me && v.t == 'p')
+                    return;
+                const n = x => (x === me ? 'YOU' : (x.c == 'w' ? 'White ' : 'Black ') + NM[x.t]);
+                feed.push({
+                    text: n(u) + '  ▸  ' + n(v),
+                    t: clock + 6
+                });
+                if (feed.length > 5)
+                    feed.shift()
+            }
+            let rt = 0;
+            function hud(dt) {
+                clock += dt;
+                const live = on && !!me;
+                for (const e of [feedEl, hpBox, compass])
+                    e.style.display = live ? 'block' : 'none';
+                hitm.t = (hitm.t || 0) - dt;
+                hitm.style.display = live && hitm.t > 0 ? 'block' : 'none';
+                if (!live)
+                    return;
+                for (const h of [me, champ])
+                    if (h && !h.dead && clock - (h.hitT || 0) > 5 && h.hp < HP[h.t])
+                        h.hp = Math.min(HP[h.t], h.hp + dt * 10);
+                const k = Math.max(0, me.hp / HP[me.t]);
+                hpBar.style.width = k * 100 + '%';
+                hpBar.style.background = k > .5 ? '#b9c96a' : k > .25 ? '#e0a030' : '#d03020';
+                if ((rt -= dt) > 0)
+                    return;
+                rt = .05;
+                feed = feed.filter(f => f.t > clock);
+                feedEl.textContent = feed.map(f => f.text).join('\n');
+                // compass: heading in degrees, north = toward the enemy
+                const deg = ((Math.round(((TM == 'w' ? Math.PI : 0) - yaw) * 180 / Math.PI) % 360) + 360) % 360
+                  , NAMES = {
+                    0: 'N',
+                    45: 'NE',
+                    90: 'E',
+                    135: 'SE',
+                    180: 'S',
+                    225: 'SW',
+                    270: 'W',
+                    315: 'NW'
+                };
+                let t = '';
+                for (let k = -8; k <= 8; k++) {
+                    const a = (((Math.round(deg / 15) + k) * 15) % 360 + 360) % 360;
+                    t += (NAMES[a] ?? '·').padStart(2, ' ') + ' '
+                }
+                compass.textContent = t + '\n▲ ' + String(deg).padStart(3, '0') + '°'
+            }
+            function whistle() {
+                if (!cfg.ui)
+                    return;
+                A.resume();
+                const t = A.currentTime
+                  , o = A.createOscillator()
+                  , l = A.createOscillator()
+                  , lg = A.createGain()
+                  , g = A.createGain();
+                o.frequency.value = 2350;
+                l.frequency.value = 28;
+                lg.gain.value = 170;
+                l.connect(lg).connect(o.frequency);
+                g.gain.setValueAtTime(0, t);
+                g.gain.linearRampToValueAtTime(.12 * cfg.ui, t + .05);
+                g.gain.setValueAtTime(.12 * cfg.ui, t + .9);
+                g.gain.linearRampToValueAtTime(0, t + 1.2);
+                o.connect(g).connect(A.destination);
+                o.start(t);
+                l.start(t);
+                o.stop(t + 1.3);
+                l.stop(t + 1.3)
             }
             let simple = false;
             const cheap = new Map()
@@ -132246,7 +132810,7 @@ input, textarea, select {
                     grassCount(Math.min(cfg.grass, 900))
                 }
                 if (on && (art -= dt) < 0) {
-                    art = 4 + R() * 5;
+                    art = 2 + R() * 3;
                     const a = U.filter(v => !v.dead)
                       , n = 1 + (R() * 3 | 0);
                     for (let i = 0; i < n; i++) {
@@ -132297,15 +132861,13 @@ input, textarea, select {
                         if (u.fire < 0 && !busy) {
                             fx(u);
                             u.fire = .25 + R() * .5;
-                            tracer(chest(u), chest(f));
+                            volley(u, f, .5, 30);
                             snd(SN[u.t], vol(u.g.position))
                         }
-                        if (u.t0 <= 0 && u.cd !== undefined) {
-                            const win = R() < (PW[u.t] + 2) / (PW[u.t] + PW[f.t] + 4) ? u : f
-                              , lose = win == u ? f : u;
-                            kill(lose);
-                            credit(win, lose);
-                            win.cd = 3
+                        if (u.t0 < -6) {
+                            f.foe = null;
+                            u.foe = null;
+                            u.cd = f.cd = 1
                         }
                     } else if (u.to) {
                         const v = u.to.clone().sub(u.g.position).setY(0)
@@ -132337,16 +132899,8 @@ input, textarea, select {
                         if (v && !busy) {
                             fx(u);
                             look(u, v.g.position);
-                            tracer(chest(u), chest(v));
-                            snd(SN[u.t], vol(u.g.position) * .6);
-                            const c = new T.Raycaster(chest(u),chest(v).sub(chest(u)).normalize(),0,bd);
-                            if (R() < .35 && !c.intersectObjects(solid).length) {
-                                v.hp -= 30;
-                                if (v.hp <= 0) {
-                                    kill(v);
-                                    credit(u, v)
-                                }
-                            }
+                            volley(u, v, .35, 30);
+                            snd(SN[u.t], vol(u.g.position) * .6)
                         }
                     }
                     const hero = u.c != TM ? me : champ;
@@ -132359,18 +132913,8 @@ input, textarea, select {
                                 lob(chest(u), hero.g.position.clone(), 1.2, u.c, 0, u);
                             u.fire = 1.8 + R() * 2;
                             look(u, hero.g.position);
-                            tracer(chest(u), chest(hero));
-                            snd(SN[u.t], vol(u.g.position));
-                            const c = new T.Raycaster(chest(u),chest(hero).sub(chest(u)).normalize(),0,d);
-                            if (!c.intersectObjects(solid).length && R() < .7 - d * .022) {
-                                hero.hp -= 12;
-                                if (hero === me)
-                                    hurt = .5;
-                                if (hero.hp <= 0) {
-                                    kill(hero);
-                                    credit(u, hero)
-                                }
-                            }
+                            volley(u, hero, .7 - d * .022, 12);
+                            snd(SN[u.t], vol(u.g.position))
                         }
                     }
                 }
@@ -132421,7 +132965,7 @@ input, textarea, select {
                 if (vm.userData.mag) {
                     anim(vm, dt, -.3, -.3, -.75);
                     vm.rotation.y += Math.PI;
-                    vm.position.set(.3, vm.position.y, -.75 + vm.userData.k * .1);
+                    vm.position.set(.3 - (vm.userData.pose || 0) * .14, vm.position.y, -.75 + vm.userData.k * .1 - (vm.userData.pose || 0) * .7);
                     vm.visible = ev == 1 && !!me && !me.dead && !(me.w == 'b' && ads > .8);
                     if (me) {
                         const sy = {
@@ -132457,6 +133001,7 @@ input, textarea, select {
                 }
                 );
                 fly(dt);
+                moveDrops(dt);
                 shots = shots.filter(s => {
                     s[1] -= dt;
                     if (s[1] > 0) {
@@ -132477,7 +133022,7 @@ input, textarea, select {
                     const z = TM == 'w' ? 1 : -1;
                     cam.position.set(0, H * 1.85, H * 1.2 * z);
                     cam.lookAt(0, 0, H * .08 * z);
-                    sc.fog.far = 600
+                    sc.fog.far = 900
                 } else if (me) {
                     sc.fog.far = cfg.far;
                     const p = me.g.position
@@ -132503,6 +133048,7 @@ input, textarea, select {
                 const sco = ads > .8 && me && me.w == 'b';
                 $('sc').style.display = sco ? 'block' : 'none';
                 cull();
+                hud(dt);
                 sky.position.copy(cam.position);
                 const n = c => U.filter(u => u.c == c && !u.dead).length;
                 $('top').textContent = `White ${n('w')}   |   Black ${n('b')}`;
